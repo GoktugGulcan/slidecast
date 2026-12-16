@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slidecast"
+version = "0.1.0"
+description = "Turn a PowerPoint deck into a narrated MP4 video with neural text-to-speech"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Goktug Gulcan" }]
+keywords = ["pptx", "powerpoint", "text-to-speech", "ffmpeg", "video", "narration"]
+dependencies = ["python-pptx>=0.6.23", "edge-tts>=7.0"]
+
+[project.optional-dependencies]
+libreoffice = ["pymupdf>=1.24"]
+check = ["faster-whisper>=1.0"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+slidecast = "slidecast.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
